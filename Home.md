@@ -21,7 +21,7 @@ This section contains an informal description of the database scheme by listing 
     invoice_item_tags (id, invoice_item, tag)
 
 * shops.type is the id of a shop_types row, shops.category is the id of a categories row.
-* invoices.at refers to a date. XXX
+* invoices.at refers to a date. It is stored as ISO8601 string, but the function that creates entries in version 0.2.1 (and below) has a bug, so in fact dates are invalid. This field is upgraded in version 0.2 of the scheme.
 * invoices.shop refers to a shops row.
 * invoice_items.invoice refers to an invoices row, invoice_items.category to a categories row. remark is an optional field that may be NULL.
 * invoice_item_tags.invoice_item refers to an invoice_items row, invoice_item_tags.tag refers to a tags row.
@@ -30,5 +30,5 @@ This section contains an informal description of the database scheme by listing 
 
     invoice_items (id, invoice, category, remark, price, currency, pri_price)
 
-* The meaning of invoices.at is changed: XXX
+* The meaning of invoices.at is changed: It is stored in UNIX time, i.e. seconds since 1970-01-01 00:00:00.
 * The invoice_items table is changed in order to provide support for multiple currencies. (price, currency) refers to the price as entered by the user. pri_price refers to the price in the user's primary currency. Upgrade strategy: currency is set to *primary_currency* from settings, pri_price is set to price.
